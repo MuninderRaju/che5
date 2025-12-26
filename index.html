@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Chemistry Mock Test - Part 5</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #e0f2f1; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #00695c, #009688); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #b2dfdb; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #80cbc4; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #00695c; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #e0f2f1; border-color: #00695c; }
+        #submit-btn { width: 100%; padding: 15px; background: #00695c; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #00695c; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #00695c; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Chemistry Paper-2: Part 5</h1>
+        <p>Acids, Bases & Salts (ఆమ్లాలు, క్షారాలు, లవణాలు) - Bilingual Test</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #00695c; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు సమర్పించండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Test Results / ఫలితాలు</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test / మళ్ళీ వ్రాయండి</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. Acids turn blue litmus paper into: | ఆమ్లాలు నీలి లిట్మస్ పేపరును ఏ రంగులోకి మారుస్తాయి?", options: ["Green | ఆకుపచ్చ", "Red | ఎరుపు", "Yellow | పసుపు", "No change | మార్పు ఉండదు"], correct: 1 },
+        { q: "2. The sour taste of lemon is due to the presence of: | నిమ్మకాయ పుల్లని రుచి దేనివల్ల కలుగుతుంది?", options: ["Acetic acid | ఎసిటిక్ ఆమ్లం", "Citric acid | సిట్రిక్ ఆమ్లం", "Tartaric acid | టార్టారిక్ ఆమ్లం", "Lactic acid | లాక్టిక్ ఆమ్లం"], correct: 1 },
+        { q: "3. Which of the following is a strong base? | క్రింది వాటిలో బలమైన క్షారం ఏది?", options: ["NH4OH", "Mg(OH)2", "NaOH | సోడియం హైడ్రాక్సైడ్", "Cu(OH)2"], correct: 2 },
+        { q: "4. The pH of a neutral solution is: | తటస్థ ద్రావణం యొక్క pH విలువ ఎంత?", options: ["0", "7 | 7", "14", "1"], correct: 1 },
+        { q: "5. Substances that change color in acidic or basic media are: | ఆమ్ల, క్షార యానకాల్లో రంగులు మారే పదార్థాలను ఏమంటారు?", options: ["Catalysts | ఉత్ప్రేరకాలు", "Indicators | సూచికలు", "Solvents | ద్రావణాలు", "Salts | లవణాలు"], correct: 1 },
+        { q: "6. Which acid is present in the human stomach for digestion? | జీర్ణక్రియ కోసం మానవ జీర్ణాశయంలో ఉండే ఆమ్లం ఏది?", options: ["Sulphuric acid", "Hydrochloric acid (HCl) | హైడ్రోక్లోరిక్ ఆమ్లం", "Nitric acid", "Formic acid"], correct: 1 },
+        { q: "7. When an acid reacts with a base, the process is called: | ఆమ్లం, క్షారంతో చర్య జరిపినప్పుడు జరిగే ప్రక్రియ:", options: ["Evaporation", "Neutralization | తటస్థీకరణం", "Sublimation", "Distillation"], correct: 1 },
+        { q: "8. Bases feel ____ to touch. | క్షారాలు ముట్టుకుంటే ఎలా అనిపిస్తాయి?", options: ["Rough | గరుకుగా", "Sticky | జిగురుగా", "Soapy | సబ్బు లాగా జారుడుగా", "Hard | కఠినంగా"], correct: 2 },
+        { q: "9. pH scale ranges from: | pH స్కేలు ఎక్కడి నుండి ఎక్కడి వరకు ఉంటుంది?", options: ["1 to 10", "0 to 14 | 0 నుండి 14", "1 to 7", "0 to 10"], correct: 1 },
+        { q: "10. Milk of Magnesia is used as an: | మిల్క్ ఆఫ్ మెగ్నీషియాను దేనిగా వాడతారు?", options: ["Indicator", "Antacid | ఆమ్లహారి (Antacid)", "Solvent", "Fertilizer"], correct: 1 },
+        { q: "11. Phenolphthalein turns ____ in basic solutions. | ఫినాప్తలీన్ క్షార ద్రావణాలలో ఏ రంగులోకి మారుతుంది?", options: ["Pink | గులాబీ (పింక్)", "Colorless | రంగు ఉండదు", "Red", "Blue"], correct: 0 },
+        { q: "12. The acid present in ants' sting is: | చీమల కాటులో ఉండే ఆమ్లం ఏది?", options: ["Citric acid", "Formic acid / Methanoic acid | ఫార్మిక్ ఆమ్లం", "Lactic acid", "Oxalic acid"], correct: 1 },
+        { q: "13. pH of acid rain is usually: | ఆమ్ల వర్షం యొక్క pH విలువ సాధారణంగా:", options: ["7", "More than 7", "Less than 5.6 | 5.6 కంటే తక్కువ", "10"], correct: 2 },
+        { q: "14. Curd contains which acid? | పెరుగులో ఏ ఆమ్లం ఉంటుంది?", options: ["Lactic acid | లాక్టిక్ ఆమ్లం", "Acetic acid", "Tartaric acid", "Citric acid"], correct: 0 },
+        { q: "15. Which gas is released when acids react with metals? | ఆమ్లాలు లోహాలతో చర్య జరిపినప్పుడు ఏ వాయువు విడుదలవుతుంది?", options: ["Oxygen", "Hydrogen | హైడ్రోజన్", "Carbon dioxide", "Nitrogen"], correct: 1 },
+        { q: "16. Common salt is chemically known as: | సాధారణ ఉప్పు రసాయన నామం ఏమిటి?", options: ["Sodium carbonate", "Sodium chloride | సోడియం క్లోరైడ్", "Sodium bicarbonate", "Potassium chloride"], correct: 1 },
+        { q: "17. Baking soda is: | బేకింగ్ సోడా (వంట సోడా) రసాయన నామం:", options: ["Sodium carbonate", "Sodium bicarbonate | సోడియం బైకార్బోనేట్", "Calcium chloride", "Sodium hydroxide"], correct: 1 },
+        { q: "18. Which indicator is a natural indicator? | క్రింది వాటిలో సహజ సూచిక ఏది?", options: ["Methyl orange", "Turmeric | పసుపు", "Phenolphthalein", "None"], correct: 1 },
+        { q: "19. Acids have pH: | ఆమ్లాల pH విలువ ఎలా ఉంటుంది?", options: ["Greater than 7", "Less than 7 | 7 కంటే తక్కువ", "Equal to 14", "Between 8 and 10"], correct: 1 },
+        { q: "20. Bleaching powder is chemically: | బ్లీచింగ్ పౌడర్ రసాయన నామం:", options: ["Calcium carbonate", "Calcium oxychloride | కాల్షియం ఆక్సిక్లోరైడ్", "Sodium sulphate", "Sodium nitrate"], correct: 1 },
+        { q: "21. Washing soda is: | వాషింగ్ సోడా (బట్టల సోడా) రసాయన నామం:", options: ["Sodium carbonate | సోడియం కార్బోనేట్", "Sodium bicarbonate", "Magnesium sulphate", "Calcium hydroxide"], correct: 0 },
+        { q: "22. Plaster of Paris is obtained from: | ప్లాస్టర్ ఆఫ్ పారిస్ దేని నుండి లభిస్తుంది?", options: ["Limestone", "Gypsum | జిప్సం", "Bauxite", "Magnetite"], correct: 1 },
+        { q: "23. Acids react with carbonates to release: | ఆమ్లాలు కార్బోనేట్లతో చర్య జరిపి ఏ వాయువును విడుదల చేస్తాయి?", options: ["Hydrogen", "Carbon dioxide | కార్బన్ డై ఆక్సైడ్", "Oxygen", "Sulphur dioxide"], correct: 1 },
+        { q: "24. Methyl orange turns ____ in acidic medium. | మిథైల్ ఆరెంజ్ ఆమ్ల యానకంలో ఏ రంగులోకి మారుతుంది?", options: ["Yellow", "Red / Pink | ఎరుపు", "Green", "Colorless"], correct: 1 },
+        { q: "25. The pH of human blood is approximately: | మానవ రక్తపు pH విలువ సుమారుగా ఎంత?", options: ["6.4", "7.4 | 7.4", "8.4", "5.4"], correct: 1 },
+        { q: "26. Tartaric acid is found in: | టార్టారిక్ ఆమ్లం దేనిలో ఉంటుంది?", options: ["Vinegar", "Tamarind | చింతపండు", "Tomato", "Apple"], correct: 1 },
+        { q: "27. To prevent tooth decay, toothpastes are generally: | దంత క్షయాన్ని నివారించడానికి టూత్ పేస్టులు సాధారణంగా ఎలా ఉంటాయి?", options: ["Acidic", "Basic | క్షార స్వభావం", "Neutral", "Saline"], correct: 1 },
+        { q: "28. Water of crystallization is present in: | స్పటిక జలం దేనిలో ఉంటుంది?", options: ["Common salt", "Copper sulphate | కాపర్ సల్ఫేట్", "Baking soda", "Vinegar"], correct: 1 },
+        { q: "29. Vinegar is a solution of: | వెనిగర్ దేని ద్రావణం?", options: ["Citric acid", "Acetic acid | ఎసిటిక్ ఆమ్లం", "Lactic acid", "Hydrochloric acid"], correct: 1 },
+        { q: "30. Olfactory indicators change their ____ in different media. | ఘ్రాణ సూచికలు ఆమ్ల, క్షార యానకాల్లో దేనిని మారుస్తాయి?", options: ["Color", "Odor / Smell | వాసన", "State", "Taste"], correct: 1 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30. / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
